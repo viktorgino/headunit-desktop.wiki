@@ -99,3 +99,22 @@ example.cpp
 	QObject *Example::getContextProperty(){
 		return qobject_cast<QObject *>(exampleContextProperty);
 	}
+
+config.json
+
+	{
+		"name":"ExamplePlugin",
+		"config":{
+			"name":"example-plugin",
+			"text":"Example Settings",
+			"source":"qrc:/ExampleSettings/settings.qml",
+			"iconImage": "qrc:/ExampleSettings/icon.png",
+			"section":"Examples"					
+		},
+		"menu":{
+			"text":"Example",
+			"source":"qrc:/ExampleSettings/main.qml",
+			"image": "qrc:/ExampleSettings/icon.png",
+			"color":"#00BCD4"
+		}	
+	}
