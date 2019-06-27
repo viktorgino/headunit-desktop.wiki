@@ -24,3 +24,23 @@ The following libraries will also need to be installed, however they are not rea
 > [QtCharts](https://github.com/viktorgino/headunit-desktop/wiki/Building-QtCharts) [QtGStreamer](https://github.com/viktorgino/headunit-desktop/wiki/Building-QtGStreamer) qtpim [qofono](https://github.com/viktorgino/headunit-desktop/wiki/Building-qofono)
 
 Debian Stretch comes with an outdated version of the bluetooth stack (ofono, bluez and pulseaudio) so you might want to get the latest versions of these libraries, to get the most out of HUD. You can skip these steps on latest Ubuntu variants as these packages are kept more up-to-date there.
+
+# Compiling headunit-desktop
+
+Once all the dependencies are installed you are ready to building the project. Before running any make command you will need to generate the protobuf files for Android Auto. Run the following command to do that:
+
+    protoc --proto_path=modules/android-auto/headunit/hu/ --cpp_out=modules/android-auto/headunit/hu/generated.x64/ modules/android-auto/headunit/hu/hu.proto
+
+After this you need to create make files from the qmake project file. You can change the `PREFIX` variable to any location to your liking. It is highly recommended the you don't build the project in you source folder, but either create a build sub folder or build it outside the source path. In this case we will create a build dir inside the source path
+
+    mkdir build && cd build
+    PREFIX=~/hud qmake ../headunit-desktop.pro
+
+Then run `make`. Make sure that you change number after -j to the number of your systems processor cores + 1
+
+    make -j4
+
+And install the project in the directory you specified earlier. This step can be skipped as you can run HUD from the build dir, but it is recommended that you run it from a separate folder as the build directory contains a lot of temporary files. The build directory can be delete after installing HUD.
+
+    make install
+
