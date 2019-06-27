@@ -21,6 +21,6 @@ Each module has its own dependencies, you will need to install the following lib
 
 The following libraries will also need to be installed, however they are not readily available on the current Debian repositories (some of them will be available on Ubuntu), so you will have to build them. Build instructions for these packages can be found in this wiki, please refer to the building additional dependencies page. The packages you will need are:
 
-> qtcharts [QtGStreamer](https://github.com/viktorgino/headunit-desktop/wiki/Building-QtGStreamer) qtpim [qofono](https://github.com/viktorgino/headunit-desktop/wiki/Building-qofono)
+> [QtCharts](https://github.com/viktorgino/headunit-desktop/wiki/Building-QtCharts)[QtGStreamer](https://github.com/viktorgino/headunit-desktop/wiki/Building-QtGStreamer) qtpim [qofono](https://github.com/viktorgino/headunit-desktop/wiki/Building-qofono)
 
 Debian Stretch comes with an outdated version of the bluetooth stack (ofono, bluez and pulseaudio) so you might want to get the latest versions of these libraries, to get the most out of HUD. You can skip these steps on latest Ubuntu variants as these packages are kept more up-to-date there.
