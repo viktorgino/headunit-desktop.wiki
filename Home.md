@@ -2,6 +2,9 @@ Welcome to the headunit-desktop wiki!
 
 Getting started
 -------------------
+
+There is a ready to use image available, follow these steps to get it working:
+
 * Download the Raspberry Pi image which is based on Raspbian Stretch Lite from here: http://files.headunit.viktorgino.me/index.html
 
 * Flash the image to an SD card following the usual steps for flashing Raspbian : https://www.raspberrypi.org/documentation/installation/installing-images/
@@ -32,4 +35,6 @@ Password: raspberry
 
 For building your own Raspbian images see: [viktorgino/pi-gen](https://github.com/viktorgino/pi-gen)
 
-For more details and install instructions see: [headunit.viktorgino.me/](http://headunit.viktorgino.me/)
+For details on how to compile HUD from source please go to the [Building Headunit Desktop](https://github.com/viktorgino/headunit-desktop/wiki/Building-Headunit-Desktop) page
+
+API documentation available here : [API docs](http://headunit.viktorgino.me/html/index.html)
