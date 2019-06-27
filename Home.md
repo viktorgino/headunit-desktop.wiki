@@ -15,6 +15,10 @@ There is a ready to use image available, follow these steps to get it working:
 
 ### Connect to the Pi remotely
 
+In some cases you might want to connect to your Pi remotely, you can do so by following these steps below:
+
+**(Warning! Following these steps might leave your Pi vulnerable as anyone can login with default credentials. Please see the [Passwordless SSH access](https://www.raspberrypi.org/documentation/remote-access/ssh/passwordless.md) page in the Raspberry Pi docs)**
+
 You will need to enable SSH first: 
 
 > # Enable SSH on a headless Raspberry Pi (add file to SD card on another machine)
