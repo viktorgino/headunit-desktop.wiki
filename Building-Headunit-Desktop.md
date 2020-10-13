@@ -43,3 +43,8 @@ And install the project in the directory you specified earlier. This step can be
 
     make install
 
+Running on a headless Raspbian install
+
+The built app can be run on the lite version of Raspbian. There is no additional software needed for it. You just need to set the following environment variable:
+
+    QT_QPA_PLATFORM=eglfs
