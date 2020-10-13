@@ -2,7 +2,7 @@ You will need to build QtPIM to get the Phone plugin working. PIM stands for Per
 
 Follow the these steps to build it:
 
-git clone https://code.qt.io/qt/qtpim.git
+    git clone https://code.qt.io/qt/qtpim.git
     cd qtpim/src
     qmake CONFIG+=release
     make -j4
