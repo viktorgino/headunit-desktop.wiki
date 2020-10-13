@@ -16,12 +16,13 @@ Each module has its own dependencies, you will need to install the following lib
     gstreamer1.0-pulseaudio gstreamer1.0-qt5 libfaad-dev libfftw3-dev librtlsdr-dev libusb-1.0-0-dev mesa-common-dev \
     libglu1-mesa-dev zlib1g-dev  portaudio19-dev libsndfile1-dev libsamplerate0-dev ofono ofono-dev \ 
     ofono-phonesim pulseaudio bluez bluez-obexd pulseaudio-module-bluetooth qtconnectivity5-dev \ 
-    qml-module-qtbluetooth libkf5bluezqt-dev qml-module-org-kde-bluezqt qtbase5-private-dev libcanberra-dev \ 
+    qml-module-qtbluetooth libkf5bluezqt-dev qml-module-org-kde-bluezqt qtbase5-private-dev libcanberra-dev \
+    libqt5charts5 libqt5charts5-dev qml-module-qtcharts \
     libgconf2-dev libpulse-dev libmp3lame-dev libsoapysdr-dev libmpg123-dev
 
 The following libraries will also need to be installed, however they are not readily available on the current Debian repositories (some of them will be available on Ubuntu), so you will have to build them. Build instructions for these packages can be found in this wiki, please refer to the building additional dependencies page. The packages you will need are:
 
-> [QtCharts](https://github.com/viktorgino/headunit-desktop/wiki/Building-QtCharts) qtpim [qofono](https://github.com/viktorgino/headunit-desktop/wiki/Building-qofono)
+> qtpim [qofono](https://github.com/viktorgino/headunit-desktop/wiki/Building-qofono)
 
 # Compiling headunit-desktop
 
