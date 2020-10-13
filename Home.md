@@ -5,7 +5,7 @@ Getting started
 
 There is a ready to use image available, follow these steps to get it working:
 
-* Download the Raspberry Pi image which is based on Raspbian Stretch Lite from here: http://files.headunit.viktorgino.me/index.html
+* Download the Raspberry Pi image which is based on Raspbian Buster Lite from here: http://files.headunit.viktorgino.me/index.html
 
 * Flash the image to an SD card following the usual steps for flashing Raspbian : https://www.raspberrypi.org/documentation/installation/installing-images/
 
