@@ -33,7 +33,11 @@ Once all the dependencies are installed you are ready to building the project. B
 After this you need to create make files from the qmake project file. You can change the `PREFIX` variable to any location to your liking. It is highly recommended the you don't build the project in you source folder, but either create a build sub folder or build it outside the source path. In this case we will create a build dir inside the source path
 
     mkdir build && cd build
-    PREFIX=~/hud qmake ../headunit-desktop.pro
+    qmake PREFIX=~/hud ../headunit-desktop.pro
+
+If you are building for a Raspberry Pi then you need to enable some specific features by using the `RPI` build flag
+
+    qmake PREFIX=~/hud RPI=1 ../headunit-desktop.pro
 
 Then run `make`. Make sure that you change number after -j to the number of your systems processor cores + 1
 
