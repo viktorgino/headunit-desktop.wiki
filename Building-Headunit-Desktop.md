@@ -13,7 +13,7 @@ Each module has its own dependencies, you will need to install the following lib
     apt-get install build-essential protobuf-compiler libusb-1.0-0-dev libssl-dev openssl libglib2.0-dev \
     libboost-dev libudev-dev libtag1-dev libprotobuf-dev libgstreamer1.0-dev gstreamer1.0-plugins-base-apps \
     gstreamer1.0-plugins-good gstreamer1.0-libav gstreamer1.0-alsa libgstreamer-plugins-base1.0-dev \
-    gstreamer1.0-pulseaudio gstreamer1.0-qt5 libfaad-dev libfftw3-dev librtlsdr-dev libusb-1.0-0-dev mesa-common-dev \
+    gstreamer1.0-pulseaudio gstreamer1.0-qt5 libfaad-dev libfftw3-dev librtlsdr-dev libairspy-dev libusb-1.0-0-dev mesa-common-dev \
     libglu1-mesa-dev zlib1g-dev  portaudio19-dev libsndfile1-dev libsamplerate0-dev ofono ofono-dev \
     ofono-phonesim pulseaudio bluez bluez-obexd pulseaudio-module-bluetooth qtconnectivity5-dev \
     qml-module-qtbluetooth libkf5bluezqt-dev qml-module-org-kde-bluezqt qtbase5-private-dev libcanberra-dev \
