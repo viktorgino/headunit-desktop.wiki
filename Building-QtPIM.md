@@ -8,4 +8,4 @@ Follow the these steps to build it:
     cd src
     qmake CONFIG+=release
     make -j4
-    make install
+    sudo make install
