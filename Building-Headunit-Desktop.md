@@ -6,7 +6,7 @@ The minimum supported version of Qt is 5.11. You will need to install Qt and som
 
     apt-get install qt5-default qml-module-qtquick2 qtdeclarative5-dev qtmultimedia5-dev libqt5multimedia5-plugins \
     qml-module-qtquick* qml-module-qtmultimedia qml-module-qt-labs-settings qml-module-qt-labs-folderlistmodel qml-module-qt-labs-platform \
-    libqt5xmlpatterns5-dev libqt5bluetooth5 qtconnectivity5-dev qml-module-qtbluetooth libqt5charts5 qml-module-qtcharts
+    libqt5xmlpatterns5-dev libqt5bluetooth5 qtconnectivity5-dev qml-module-qtbluetooth libqt5charts5 qml-module-qtcharts libqt5serialport5
 
 Each module has its own dependencies, you will need to install the following libraries and tools to get everything working:
 
@@ -17,7 +17,7 @@ Each module has its own dependencies, you will need to install the following lib
     libglu1-mesa-dev zlib1g-dev  portaudio19-dev libsndfile1-dev libsamplerate0-dev ofono ofono-dev \
     ofono-phonesim pulseaudio bluez bluez-obexd pulseaudio-module-bluetooth qtconnectivity5-dev \
     qml-module-qtbluetooth libkf5bluezqt-dev qml-module-org-kde-bluezqt qtbase5-private-dev libcanberra-dev \
-    libqt5charts5 libqt5charts5-dev qml-module-qtcharts \
+    libqt5charts5 libqt5charts5-dev qml-module-qtcharts libqt5serialport5-dev \
     libgconf2-dev libpulse-dev libmp3lame-dev libsoapysdr-dev libmpg123-dev
 
 The following libraries will also need to be installed, however they are not readily available on the current Debian repositories (some of them will be available on Ubuntu), so you will have to build them. Build instructions for these packages can be found in this wiki, please refer to the building additional dependencies page. The packages you will need are:
