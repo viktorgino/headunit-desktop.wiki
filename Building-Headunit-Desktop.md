@@ -30,7 +30,7 @@ Once all the dependencies are installed you are ready to building the project. B
 
     protoc --proto_path=modules/android-auto/headunit/hu/ --cpp_out=modules/android-auto/headunit/hu/generated.x64/ modules/android-auto/headunit/hu/hu.proto
 
-After this you need to create make files from the qmake project file. You can change the `PREFIX` variable to any location to your liking. It is highly recommended the you don't build the project in you source folder, but either create a build sub folder or build it outside the source path. In this case we will create a build dir inside the source path
+After this you need to create make files from the qmake project file. You can change the `PREFIX` variable to any location to your liking. It is highly recommended that you don't build the project in you source folder, so either create a build sub folder or build it outside the source path. In this case we will create a build dir inside the source path
 
     mkdir build && cd build
     qmake PREFIX=~/hud ../headunit-desktop.pro
@@ -43,7 +43,7 @@ Then run `make`. Make sure that you change number after -j to the number of your
 
     make -j4
 
-And install the project in the directory you specified earlier. This step can be skipped as you can run HUD from the build dir, but it is recommended that you run it from a separate folder as the build directory contains a lot of temporary files. The build directory can be delete after installing HUD.
+And install the project in the directory you specified earlier. This step can be skipped as you can run HUD from the build dir, but it is recommended that you run it from a separate folder as the build directory contains a lot of temporary files. The build directory can be deleted after installing HUD.
 
     make install
 
