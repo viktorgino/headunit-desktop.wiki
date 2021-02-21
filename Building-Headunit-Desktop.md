@@ -37,7 +37,7 @@ After this you need to create make files from the qmake project file. You can ch
 
 If you are building for a Raspberry Pi then you need to enable some specific features by using the `RPI` build flag
 
-    qmake PREFIX=~/hud RPI=1 ../headunit-desktop.pro
+    qmake PREFIX=~/hud ../headunit-desktop.pro CONFIG+=rpi
 
 Then run `make`. Make sure that you change number after -j to the number of your systems processor cores + 1
 
