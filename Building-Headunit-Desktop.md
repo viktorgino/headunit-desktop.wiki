@@ -3,6 +3,7 @@
 _The following commands are for Debian and its derivatives, some of the package names might be different on Ubuntu._
 
 The minimum supported version of Qt is 5.11. You will need to install Qt and some of its modules first: 
+
     apt-get install qt5-default qtdeclarative5-dev qtmultimedia5-dev libqt5multimedia5-plugins \
     libqt5xmlpatterns5-dev libqt5bluetooth5 qtconnectivity5-dev libqt5charts5 libqt5serialport5 \
     qml-module-qtquick2 qml-module-qtquick-layouts qml-module-qtquick-dialogs qml-module-qtquick-controls2 \
