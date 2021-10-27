@@ -25,7 +25,7 @@ Each module has its own dependencies, you will need to install the following lib
 
 The following libraries will also need to be installed, however they are not readily available on the current Debian repositories (some of them will be available on Ubuntu), so you will have to build them. Build instructions for these packages can be found in this wiki, please refer to the building additional dependencies page. The packages you will need are:
 
-> [qtpim](https://github.com/viktorgino/headunit-desktop/wiki/Building-QtPIM) [qofono](https://github.com/viktorgino/headunit-desktop/wiki/Building-qofono)
+> [qtpim](https://github.com/viktorgino/headunit-desktop/wiki/Building-QtPIM)
 
 # Compiling headunit-desktop
 
