@@ -23,10 +23,6 @@ Each module has its own dependencies, you will need to install the following lib
     libqt5charts5 libqt5charts5-dev qml-module-qtcharts libqt5serialport5-dev \
     libgconf2-dev libpulse-dev libmp3lame-dev libsoapysdr-dev libmpg123-dev
 
-The following libraries will also need to be installed, however they are not readily available on the current Debian repositories (some of them will be available on Ubuntu), so you will have to build them. Build instructions for these packages can be found in this wiki, please refer to the building additional dependencies page. The packages you will need are:
-
-> [qtpim](https://github.com/viktorgino/headunit-desktop/wiki/Building-QtPIM)
-
 # Compiling headunit-desktop
 
 Once all the dependencies are installed you are ready to building the project. Before running any make command you will need to generate the protobuf files for Android Auto. Run the following command to do that:
