@@ -32,6 +32,7 @@ _The following guide is mainly targeted at Raspberry Pi OS Lite, but most of the
 
 	[Service]
 	Type=idle
+	Environment=DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/1000/user_bus_socket"
 	# ExecStart=/usr/bin/pulseaudio -v
 	ExecStart=/usr/bin/pulseaudio
 	User=pi
@@ -88,6 +89,8 @@ _The following guide is mainly targeted at Raspberry Pi OS Lite, but most of the
 ## Enable services
 
 	sudo systemctl enable headunit.service dbus-launch.service pulseaudio.service obex.service
+	
+	sudo systemctl enable ofono
 
 # D-Bus config
 
