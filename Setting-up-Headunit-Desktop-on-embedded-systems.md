@@ -154,4 +154,4 @@ Comment out the `dtparam=audio=on` with a `#` and add the overlay for the choice
 
 #### Set ALSA volume to 100%
 
-amixer sset 'Master' 50%
+amixer sset 'Master' 100%
