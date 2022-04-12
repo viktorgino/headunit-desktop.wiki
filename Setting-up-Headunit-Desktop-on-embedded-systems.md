@@ -56,7 +56,7 @@ _The following guide is mainly targeted at Raspberry Pi OS Lite, but most of the
 	Group=pi
 	BusName=org.bluez.obex
 	Environment=DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/1000/user_bus_socket" XDG_RUNTIME_DIR=/run/user/1000
-	ExecStart=/usr/lib/bluetooth/obexd -d -n
+	ExecStart=/usr/libexec/bluetooth/obexd -d -n
 
 	[Install]
 	Alias=dbus-org.bluez.obex.service
@@ -85,9 +85,13 @@ _The following guide is mainly targeted at Raspberry Pi OS Lite, but most of the
 	[Install]
 	WantedBy=sysinit.target
 
+## Enable services
+
+	sudo systemctl enable headunit.service dbus-launch.service pulseaudio.service obex.service
+
 # D-Bus config
 
-`/etc/dbus-1/system.d/headunit.conf `
+`/etc/dbus-1/system.d/headunit.conf`
 
 	<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-BUS Bus Configuration 1.0//EN"
 	 "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
@@ -115,6 +119,11 @@ _The following guide is mainly targeted at Raspberry Pi OS Lite, but most of the
 		<allow send_interface="org.freedesktop.DBus.ObjectManager"/>
 		<allow send_interface="org.freedesktop.DBus.Properties"/>
 	  </policy>
+	  <policy user="bluetooth">
+	    <allow own="org.bluez.obex"/>
+		<allow send_destination="org.bluez.obex"/>
+		<allow send_interface="org.bluez.obex"/>
+	  </policy>
 	</busconfig>
 
 # udev rules
@@ -123,4 +132,13 @@ _The following guide is mainly targeted at Raspberry Pi OS Lite, but most of the
 
 	SUBSYSTEM=="backlight", RUN+="/bin/chmod 0666 /sys/class/backlight/%k/brightness /sys/class/backlight/%k/bl_power"
 	SUBSYSTEM=="usb" GROUP="plugdev", MODE="0660"
+	
+# _Optional_
 
+### Setting up a DAC
+
+Comment out the `dtparam=audio=on` with a `#` and add the overlay for the choice of your DAC (refer to their respective manuals)
+
+#### Set ALSA volume to 100%
+
+amixer sset 'Master' 50%
