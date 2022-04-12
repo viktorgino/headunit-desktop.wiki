@@ -56,7 +56,7 @@ _The following guide is mainly targeted at Raspberry Pi OS Lite, but most of the
 	Group=pi
 	BusName=org.bluez.obex
 	Environment=DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/1000/user_bus_socket" XDG_RUNTIME_DIR=/run/user/1000
-	ExecStart=/usr/libexec/bluetooth/obexd -d -n
+	ExecStart=/usr/lib/bluetooth/obexd -d -n
 
 	[Install]
 	Alias=dbus-org.bluez.obex.service
@@ -123,6 +123,16 @@ _The following guide is mainly targeted at Raspberry Pi OS Lite, but most of the
 	    <allow own="org.bluez.obex"/>
 		<allow send_destination="org.bluez.obex"/>
 		<allow send_interface="org.bluez.obex"/>
+		<allow send_interface="org.bluez.obex.Agent1"/>
+		<allow send_interface="org.bluez.obex.Client1"/>
+		<allow send_interface="org.bluez.obex.Session1"/>
+		<allow send_interface="org.bluez.obex.Transfer1"/>
+		<allow send_interface="org.bluez.obex.ObjectPush1"/>
+		<allow send_interface="org.bluez.obex.FileTransfer1"/>
+		<allow send_interface="org.bluez.obex.PhonebookAccess1"/>
+		<allow send_interface="org.bluez.obex.Synchronization1"/>
+		<allow send_interface="org.bluez.obex.MessageAccess1"/>
+		<allow send_interface="org.bluez.obex.Message1"/>
 	  </policy>
 	</busconfig>
 
