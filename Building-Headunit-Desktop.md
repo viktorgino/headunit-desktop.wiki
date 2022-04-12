@@ -38,22 +38,20 @@ After this you need to create make files from the qmake project file. You can ch
     mkdir build && cd build
     qmake PREFIX=~/hud ../headunit-desktop.pro
 
-If you are building for a Raspberry Pi then you need to enable some specific features by using the `RPI` build flag
-
-    qmake PREFIX=~/hud ../headunit-desktop.pro CONFIG+=rpi
-
 Then run `make`. Make sure that you change number after -j to the number of your systems processor cores + 1
 
-    make -j4
+    make -j5
 
 And install the project in the directory you specified earlier. This step can be skipped as you can run HUD from the build dir, but it is recommended that you run it from a separate folder as the build directory contains a lot of temporary files. The build directory can be deleted after installing HUD.
 
     make install
 
-Running on a headless Raspbian install
+# Running on X11 based systems
+
+    ~/hud/headunit-app
+
+# Running on a headless Raspbian install
 
 The built app can be run on the lite version of Raspbian. There is no additional software needed for it. however you need to set the following environment variables before running: 
 
-    QT_QPA_PLATFORM=eglfs
-    QT_QPA_EGLFS_ALWAYS_SET_MODE=1
-    QT_QPA_EGLFS_KMS_ATOMIC=1
+    QT_QPA_PLATFORM=eglfs QT_QPA_EGLFS_ALWAYS_SET_MODE=1 QT_QPA_EGLFS_KMS_ATOMIC=1 ~/hud/headunit-app
