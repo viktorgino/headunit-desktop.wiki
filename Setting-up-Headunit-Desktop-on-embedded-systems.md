@@ -78,6 +78,9 @@ _The following guide is mainly targeted at Raspberry Pi OS Lite, but most of the
 	Environment="QT_QPA_PLATFORM=eglfs"
 	Environment="QT_QPA_EGLFS_ALWAYS_SET_MODE=1"
 	Environment="QT_QPA_EGLFS_KMS_ATOMIC=1"
+	Environment="QT_QPA_EGLFS_HIDECURSOR=1"
+	Environment="QT_QPA_EGLFS_PHYSICAL_WIDTH=155"
+	Environment="QT_QPA_EGLFS_PHYSICAL_HEIGHT=86"
 	Environment=DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/1000/user_bus_socket"
 	WorkingDirectory=/home/pi/hud
 	ExecStart=/home/pi/hud/headunit-app
