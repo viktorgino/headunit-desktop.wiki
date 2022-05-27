@@ -4,12 +4,12 @@ _The following commands are for Debian and its derivatives, some of the package 
 
 Install your basic make tools:
 
-	sudo apt install automake git alsa-utils
+	sudo apt-get install automake git alsa-utils
 
 The minimum supported version of Qt is 5.11. You will need to install Qt and some of its modules first: 
 
-	sudo apt install qtbase5-dev qtchooser qt5-qmake qtbase5-dev-tools qtdeclarative5-dev qtmultimedia5-dev libqt5multimedia5-plugins \
-	libqt5xmlpatterns5-dev libqt5bluetooth5 qtconnectivity5-dev libqt5charts5 libqt5serialport5 \
+	sudo apt-get install qtbase5-dev qtchooser qt5-qmake qtbase5-dev-tools qtdeclarative5-dev qtmultimedia5-dev l \
+	ibqt5multimedia5-plugins libqt5xmlpatterns5-dev libqt5bluetooth5 qtconnectivity5-dev libqt5charts5 libqt5serialport5 \
 	qml-module-qtquick2 qml-module-qtquick-layouts qml-module-qtquick-dialogs qml-module-qtquick-controls2 \
 	qml-module-qtquick-extras qml-module-qtquick-window2 qml-module-qtmultimedia qml-module-qt-labs-settings \
 	qml-module-qt-labs-folderlistmodel qml-module-qt-labs-platform qml-module-qtbluetooth qml-module-qtcharts \
@@ -17,7 +17,7 @@ The minimum supported version of Qt is 5.11. You will need to install Qt and som
 
 Each module has its own dependencies, you will need to install the following libraries and tools to get everything working:
 
-	sudo apt install build-essential protobuf-compiler libusb-1.0-0-dev libssl-dev openssl libglib2.0-dev \
+	sudo apt-get install build-essential protobuf-compiler libusb-1.0-0-dev libssl-dev openssl libglib2.0-dev \
 	libboost-dev libudev-dev libtag1-dev libprotobuf-dev libgstreamer1.0-dev gstreamer1.0-plugins-base-apps \
 	gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav gstreamer1.0-alsa libgstreamer-plugins-base1.0-dev \
 	gstreamer1.0-pulseaudio libfaad-dev libfftw3-dev librtlsdr-dev libairspy-dev libusb-1.0-0-dev mesa-common-dev \
@@ -26,6 +26,14 @@ Each module has its own dependencies, you will need to install the following lib
 	qml-module-qtbluetooth libkf5bluezqt-dev qml-module-org-kde-bluezqt qtbase5-private-dev libcanberra-dev \
 	libqt5charts5 libqt5charts5-dev qml-module-qtcharts libqt5serialport5-dev \
 	libgconf2-dev libpulse-dev libmp3lame-dev libsoapysdr-dev libmpg123-dev
+
+# Installing on Arch based systems
+
+	sudo pacman -S base-devel protobuf libusb openssl glib2 boost taglib gstreamer gst-plugins-good gst-plugins-ugly \
+	gst-plugins-bad gst-plugins-base gst-plugins-base-libs gst-libav gst-plugin-qmlgl faad2 fftw rtl-sdr airspy \ 
+	soapysdr mesa zlib portaudio libsndfile libsamplerate soapysdr bluez-qt pulseaudio-bluetooth libcanberra  \
+        qt5-base qt5-charts qt5-connectivity qt5-declarative qt5-graphicaleffects qt5-multimedia qt5-quickcontrols2 \
+        qt5-serialport qt5-tools
 
 # Compiling headunit-desktop
 
