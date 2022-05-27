@@ -32,8 +32,8 @@ Each module has its own dependencies, you will need to install the following lib
 	sudo pacman -S base-devel protobuf libusb openssl glib2 boost taglib gstreamer gst-plugins-good gst-plugins-ugly \
 	gst-plugins-bad gst-plugins-base gst-plugins-base-libs gst-libav gst-plugin-qmlgl faad2 fftw rtl-sdr airspy \ 
 	soapysdr mesa zlib portaudio libsndfile libsamplerate soapysdr bluez-qt pulseaudio-bluetooth libcanberra  \
-        qt5-base qt5-charts qt5-connectivity qt5-declarative qt5-graphicaleffects qt5-multimedia qt5-quickcontrols2 \
-        qt5-serialport qt5-tools
+	qt5-base qt5-charts qt5-connectivity qt5-declarative qt5-graphicaleffects qt5-multimedia qt5-quickcontrols2 \
+	qt5-serialport qt5-tools
 
 # Compiling headunit-desktop
 
