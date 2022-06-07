@@ -103,45 +103,16 @@ _The following guide is mainly targeted at Raspberry Pi OS Lite, but most of the
 	 "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
 	<busconfig>
 	  <policy group="bluetooth">
-		<allow own="org.ofono"/>
-		<allow send_destination="org.ofono"/>
-		<allow send_interface="org.ofono.SimToolkitAgent"/>
-		<allow send_interface="org.ofono.PushNotificationAgent"/>
-		<allow send_interface="org.ofono.SmartMessagingAgent"/>
-		<allow send_interface="org.ofono.PositioningRequestAgent"/>
-		<allow send_interface="org.ofono.HandsfreeAudioAgent"/>
-		<allow send_interface="org.ofono.NetworkMonitorAgent"/>
-	  </policy>
-	  <policy group="bluetooth">
-		<allow own="org.bluez"/>
-		<allow send_destination="org.bluez"/>
-		<allow send_interface="org.bluez.Agent1"/>
-		<allow send_interface="org.bluez.MediaEndpoint1"/>
-		<allow send_interface="org.bluez.MediaPlayer1"/>
-		<allow send_interface="org.bluez.Profile1"/>
-		<allow send_interface="org.bluez.GattCharacteristic1"/>
-		<allow send_interface="org.bluez.GattDescriptor1"/>
-		<allow send_interface="org.bluez.LEAdvertisement1"/>
-		<allow send_interface="org.freedesktop.DBus.ObjectManager"/>
-		<allow send_interface="org.freedesktop.DBus.Properties"/>
-	  </policy>
-	  <policy user="bluetooth">
-	    <allow own="org.bluez.obex"/>
-		<allow send_destination="org.bluez.obex"/>
-		<allow send_interface="org.bluez.obex"/>
-		<allow send_interface="org.bluez.obex.Agent1"/>
-		<allow send_interface="org.bluez.obex.Client1"/>
-		<allow send_interface="org.bluez.obex.Session1"/>
-		<allow send_interface="org.bluez.obex.Transfer1"/>
-		<allow send_interface="org.bluez.obex.ObjectPush1"/>
-		<allow send_interface="org.bluez.obex.FileTransfer1"/>
-		<allow send_interface="org.bluez.obex.PhonebookAccess1"/>
-		<allow send_interface="org.bluez.obex.Synchronization1"/>
-		<allow send_interface="org.bluez.obex.MessageAccess1"/>
-		<allow send_interface="org.bluez.obex.Message1"/>
+		<allow send_destination="org.ofono"/> 
+		<allow send_destination="org.bluez"/> 
+		<allow send_destination="org.bluez.obex"/> 
 	  </policy>
 	</busconfig>
+	
+# Add user to bluetooth group
 
+	sudo usermod -a -G bluetooth pi
+	
 # udev rules
 
 `/etc/udev/rules.d/99-headunit.rules`
