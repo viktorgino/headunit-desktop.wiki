@@ -119,7 +119,112 @@ _The following guide is mainly targeted at Raspberry Pi OS Lite, but most of the
 
 	SUBSYSTEM=="backlight", RUN+="/bin/chmod 0666 /sys/class/backlight/%k/brightness /sys/class/backlight/%k/bl_power"
 	SUBSYSTEM=="usb" GROUP="plugdev", MODE="0660"
+
+# Setup USB automount
+
+## Add mount script
+
+`/usr/local/bin/usb-mount.sh`
+
+	#!/bin/bash
+
+	ACTION=$1
+	DEVBASE=$2
+	DEVICE="/dev/${DEVBASE}"
+
+	# See if this drive is already mounted
+	MOUNT_POINT=$(/bin/mount | /bin/grep ${DEVICE} | /usr/bin/awk '{ print $3 }')
+
+	do_mount()
+	{
+		if [[ -n ${MOUNT_POINT} ]]; then
+			# Already mounted, exit
+			exit 1
+		fi
+		
+		# Get info for this drive: $ID_FS_LABEL, $ID_FS_UUID, and $ID_FS_TYPE
+		eval $(/sbin/blkid -o udev ${DEVICE})
+
+		# Figure out a mount point to use
+		LABEL=${ID_FS_LABEL}
+		if [[ -z "${LABEL}" ]]; then
+			LABEL=${DEVBASE}
+		elif /bin/grep -q " /media/${LABEL} " /etc/mtab; then
+			# Already in use, make a unique one
+			LABEL+="-${DEVBASE}"
+		fi
+		MOUNT_POINT="/media/${LABEL}"
+
+		/bin/mkdir -p ${MOUNT_POINT}
+
+		# Global mount options
+		OPTS="rw,relatime"
+
+		# File system type specific mount options
+		if [[ ${ID_FS_TYPE} == "vfat" ]]; then
+			OPTS+=",users,gid=100,umask=000,shortname=mixed,utf8=1,flush"
+		fi
+
+		if ! /bin/mount -o ${OPTS} ${DEVICE} ${MOUNT_POINT}; then
+			# Error during mount process: cleanup mountpoint
+			/bin/rmdir ${MOUNT_POINT}
+			exit 1
+		fi
+	}
+
+	do_unmount()
+	{
+		if [[ -n ${MOUNT_POINT} ]]; then
+			/bin/umount -l ${DEVICE}
+		fi
+
+		# Delete all empty dirs in /media that aren't being used as mount points. 
+		for f in /media/* ; do
+			if [[ -n $(/usr/bin/find "$f" -maxdepth 0 -type d -empty) ]]; then
+				if ! /bin/grep -q " $f " /etc/mtab; then
+					if [ -d "$DIR" ]; then
+						/bin/rmdir "$f"
+					fi
+				fi
+			fi
+		done
+	}
+	case "${ACTION}" in
+		add)
+			do_mount
+			;;
+		remove)
+			do_unmount
+			;;
+	esac
+
+## Add mount service
+
+`/etc/systemd/system/usb-mount@.service`
+
+	[Unit]
+	Description=Mount USB Drive on %i
+
+	[Service]
+	Type=oneshot
+	RemainAfterExit=true
+	ExecStart=/usr/local/bin/usb-mount.sh add %i
+	ExecStop=/usr/local/bin/usb-mount.sh remove %i
+
+## Add udev rules
+
+`/etc/udev/rules.d/99-local.rules`
+
+	KERNEL=="sd[a-z][0-9]", SUBSYSTEMS=="usb", ACTION=="add", RUN+="/bin/systemctl start usb-mount@%k.service"
+	KERNEL=="sd[a-z][0-9]", SUBSYSTEMS=="usb", ACTION=="remove", RUN+="/bin/systemctl stop usb-mount@%k.service"
 	
+## Reload udev and systemd
+
+	sudo udevadm control --reload-rules
+	sudo systemctl daemon-reload
+
+_Source : https://andreafortuna.org/2019/06/26/automount-usb-devices-on-linux-using-udev-and-systemd/_
+
 # _Optional_
 
 ### Setting up a DAC
