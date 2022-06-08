@@ -227,6 +227,16 @@ _Source : https://andreafortuna.org/2019/06/26/automount-usb-devices-on-linux-us
 
 # _Optional_
 
+### Disable Bluetooth
+
+Using an external bluetooth module can speed up boot times significantly
+
+`/boot/config.txt` 
+
+	 dtoverlay=disable-bt
+
+`sudo systemctl disable hciuart`
+
 ### Setting up a DAC
 
 Comment out the `dtparam=audio=on` with a `#` and add the overlay for the choice of your DAC (refer to their respective manuals)
