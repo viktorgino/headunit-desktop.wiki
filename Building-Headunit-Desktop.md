@@ -33,7 +33,32 @@ Each module has its own dependencies, you will need to install the following lib
 	gst-plugins-bad gst-plugins-base gst-plugins-base-libs gst-libav gst-plugin-qmlgl faad2 fftw rtl-sdr airspy \ 
 	soapysdr mesa zlib portaudio libsndfile libsamplerate soapysdr bluez-qt pulseaudio-bluetooth libcanberra  \
 	qt5-base qt5-charts qt5-connectivity qt5-declarative qt5-graphicaleffects qt5-multimedia qt5-quickcontrols2 \
-	qt5-serialport qt5-tools
+	qt5-serialport qt5-tools ofono libqofono-git 
+
+# Compiling headunit-desktop
+
+Once all the dependencies are installed you are ready to building the project. Before running any make command you will need to generate the protobuf files for Android Auto. Run the following command to do that:
+
+    protoc --proto_path=modules/android-auto/headunit/hu/ --cpp_out=modules/android-auto/headunit/hu/generated.x64/ modules/android-auto/headunit/hu/hu.proto
+
+After this you need to create make files from the qmake project file. You can change the `PREFIX` variable to any location to your liking. It is highly recommended that you don't build the project in you source folder, so either create a build sub folder or build it outside the source path. In this case we will create a build dir inside the source path
+
+    mkdir build && cd build
+    qmake PREFIX=~/hud ../headunit-desktop.pro
+
+Then run `make`. Make sure that you change number after -j to the number of your systems processor cores + 1
+
+    make -j5
+
+And install the project in the directory you specified earlier. This step can be skipped as you can run HUD from the build dir, but it is recommended that you run it from a separate folder as the build directory contains a lot of temporary files. The build directory can be deleted after installing HUD.
+
+    make install
+
+# Running on X11 based systems
+aad2 fftw rtl-sdr airspy \ 
+	soapysdr mesa zlib portaudio libsndfile libsamplerate soapysdr bluez-qt pulseaudio-bluetooth libcanberra  \
+	qt5-base qt5-charts qt5-connectivity qt5-declarative qt5-graphicaleffects qt5-multimedia qt5-quickcontrols2 \
+	qt5-serialport qt5-tools ofono ofono libqofono-git 
 
 # Compiling headunit-desktop
 
@@ -56,6 +81,9 @@ And install the project in the directory you specified earlier. This step can be
 
 # Running on X11 based systems
 
+    ~/hud/headunit-app
+
+# Running on a headless Raspbian install
     ~/hud/headunit-app
 
 # Running on a headless Raspbian install
