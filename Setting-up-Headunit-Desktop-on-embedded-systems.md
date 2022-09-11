@@ -57,7 +57,7 @@ _The following guide is mainly targeted at Raspberry Pi OS Lite, but most of the
 	Group=pi
 	BusName=org.bluez.obex
 	Environment=DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/1000/user_bus_socket" XDG_RUNTIME_DIR=/run/user/1000
-	ExecStart=/usr/lib/bluetooth/obexd -d -n
+	ExecStart=/usr/libexec/bluetooth/obexd -d -n
 
 	[Install]
 	Alias=dbus-org.bluez.obex.service
