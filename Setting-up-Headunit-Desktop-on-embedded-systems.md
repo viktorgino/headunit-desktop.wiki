@@ -197,6 +197,7 @@ _The following guide is mainly targeted at Raspberry Pi OS Lite, but most of the
 			do_unmount
 			;;
 	esac
+`sudo chmod +x /usr/local/bin/usb-mount.sh`
 
 ## Add mount service
 
