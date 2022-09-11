@@ -244,3 +244,51 @@ Comment out the `dtparam=audio=on` with a `#` and add the overlay for the choice
 #### Set ALSA volume to 100%
 
 `amixer sset 'Master' 100%`
+
+## Add shutdown script and service
+
+Add the following to `/boot/config.txt`
+
+
+`sudo nano /opt/power-signal-check.sh`
+
+	#!/bin/bash
+	GPIO=24
+	POWER_TIMEOUT=10
+	if [ ! -e /sys/class/gpio/gpio${GPIO} ]
+	then
+		echo "GPIO exported"
+		echo "${GPIO}" > /sys/class/gpio/export
+	fi
+
+
+	off_time=0
+
+	while [ 1 ]; do
+		if [ 1 == "$(</sys/class/gpio/gpio"${GPIO}"/value)" ]; then
+			off_time=0
+		else
+			((off_time++))
+		fi
+		sleep 1
+		if [[ "$POWER_TIMEOUT" -le "$off_time" ]]
+		then
+			shutdown 0
+			break
+		fi
+	done
+
+`sudo nano /etc/systemd/system/power-signal-check.service`
+
+	[Unit]
+	Description=Check if the power on signal goes low
+
+	[Service]
+	ExecStart=/opt/power-signal-check.sh
+
+	[Install]
+	WantedBy=local-fs.target 
+
+`sudo chmod +x /opt/power-signal-check.sh`
+
+`sudo systemctl enable power-signal-check.service`
