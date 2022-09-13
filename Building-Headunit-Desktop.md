@@ -13,7 +13,7 @@ The minimum supported version of Qt is 5.11. You will need to install Qt and som
 	qml-module-qtquick2 qml-module-qtquick-layouts qml-module-qtquick-dialogs qml-module-qtquick-controls2 \
 	qml-module-qtquick-extras qml-module-qtquick-window2 qml-module-qtmultimedia qml-module-qt-labs-settings \
 	qml-module-qt-labs-folderlistmodel qml-module-qt-labs-platform qml-module-qtbluetooth qml-module-qtcharts \
-	qml-module-qtgraphicaleffects
+	qml-module-qtgraphicaleffects qml-module-qtquick-shapes
 
 Each module has its own dependencies, you will need to install the following libraries and tools to get everything working:
 
