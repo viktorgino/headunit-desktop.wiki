@@ -293,3 +293,28 @@ Add the following to `/boot/config.txt`
 `sudo chmod +x /opt/power-signal-check.sh`
 
 `sudo systemctl enable power-signal-check.service`
+
+## Add camera setup service
+
+`/lib/systemd/system/v4l2-setup.service`
+
+	[Unit]
+	Description=V4L2 Setup service
+	After=local-fs.target
+
+	[Service]
+	Type=oneshot 
+	ExecStart=/opt/setup-camera.sh
+
+	[Install]
+	WantedBy=headunit.service
+
+`/opt/setup-camera.sh`
+
+	#!/bin/bash
+	v4l2-ctl --query-dv-timings
+	v4l2-ctl --set-dv-bt-timings query
+
+`sudo chmod +x /opt/setup-camera.sh`
+
+`sudo systemctl enable v4l2-setup.service`
